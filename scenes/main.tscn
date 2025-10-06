@@ -1,0 +1,596 @@
+[gd_scene load_steps=8 format=3 uid="uid://c8yqxvn3qwx8r"]
+
+[ext_resource type="Script" path="res://scripts/player_prototype.gd" id="1_player"]
+[ext_resource type="Shader" path="res://shaders/matrix_rain_japanese.gdshader" id="2_shader"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+metallic = 0.2
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.9, 0.85, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_suit"]
+size = Vector3(0.8, 1.2, 0.4)
+material = SubResource("StandardMaterial3D_body")
+
+[sub_resource type="BoxMesh" id="BoxMesh_legs"]
+size = Vector3(0.3, 0.6, 0.3)
+material = SubResource("StandardMaterial3D_body")
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.25
+height = 0.5
+material = SubResource("StandardMaterial3D_head")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_platform"]
+albedo_color = Color(0.05, 0.05, 0.08, 1)
+metallic = 0.8
+roughness = 0.3
+emission_enabled = true
+emission = Color(0, 0.1, 0.1, 1)
+emission_energy_multiplier = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(9, 0.5, 30)
+material = SubResource("StandardMaterial3D_platform")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(9, 0.5, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/scroll_speed = 1.0
+shader_parameter/rain_color = Color(0, 0.6, 0.3, 1)
+shader_parameter/bright_color = Color(0.3, 0.8, 0.5, 1)
+shader_parameter/columns = 20.0
+shader_parameter/brightness = 0.4
+shader_parameter/trail_length = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_1"]
+size = Vector2(100, 100)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skybox"]
+top_radius = 50.0
+bottom_radius = 50.0
+height = 100.0
+radial_segments = 32
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PanoramaSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_color = Color(0.15, 0.2, 0.25, 1)
+ambient_light_energy = 0.3
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_exposure = 1.2
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = false
+glow_enabled = true
+glow_intensity = 0.8
+glow_strength = 1.2
+glow_blend_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.1, 0.15, 0.2, 1)
+fog_density = 0.01
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.05
+volumetric_fog_albedo = Color(0, 0.3, 0.3, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_pyramid"]
+left_to_right = 0.0
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyramid"]
+albedo_color = Color(1, 0, 0, 1)
+metallic = 0.0
+roughness = 0.7
+emission_enabled = true
+emission = Color(0.8, 0, 0, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obstacle"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_skyscraper"]
+size = Vector3(8, 40, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skyscraper"]
+albedo_color = Color(0.08, 0.08, 0.12, 1)
+metallic = 0.6
+roughness = 0.4
+emission_enabled = true
+emission = Color(0, 0.5, 0.5, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_warrior_body"]
+size = Vector3(1.5, 1.5, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_warrior_arm"]
+size = Vector3(0.3, 1.2, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_warrior"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_warrior_hand"]
+albedo_color = Color(0.9, 0.9, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rabbit"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_rabbit_head"]
+radius = 0.35
+height = 0.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rabbit_ear"]
+radius = 0.1
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rabbit"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.9, 1, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rabbit"]
+radius = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pill"]
+radius = 0.3
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_redpill"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bluepill"]
+albedo_color = Color(0, 0.3, 1, 1)
+emission_enabled = true
+emission = Color(0, 0.5, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pill"]
+radius = 0.8
+height = 1.5
+
+[node name="Main" type="Node3D"]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Body" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_suit")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.6, 0)
+mesh = SubResource("BoxMesh_legs")
+
+[node name="RightLeg" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.6, 0)
+mesh = SubResource("BoxMesh_legs")
+
+[node name="Head" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Glasses" type="MeshInstance3D" parent="Player/Head"]
+transform = Transform3D(0.8, 0, 0, 0, 0.15, 0, 0, 0, 0.1, 0, 0, 0.25)
+mesh = SubResource("BoxMesh_suit")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player"]
+spring_length = 8.0
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 1.5, 3, 0)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Path1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path1"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path1"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Obstacle1" type="StaticBody3D" parent="Path1" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -10)
+
+[node name="Pyramid" type="MeshInstance3D" parent="Path1/Obstacle1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_pyramid")
+mesh = SubResource("PrismMesh_pyramid")
+
+[node name="Eye" type="MeshInstance3D" parent="Path1/Obstacle1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path1/Obstacle1"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Path2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path2"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path2"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Path3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -90)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path3"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="IlluminatiWarrior1" type="StaticBody3D" parent="Path3" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -5)
+
+[node name="Body" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1"]
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_body")
+
+[node name="Eye" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_arm")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1/LeftArm"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_warrior_hand")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="RightArm" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_arm")
+
+[node name="RightHand" type="MeshInstance3D" parent="Path3/IlluminatiWarrior1/RightArm"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_warrior_hand")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3/IlluminatiWarrior1"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Obstacle3" type="StaticBody3D" parent="Path3" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -15)
+
+[node name="Pyramid" type="MeshInstance3D" parent="Path3/Obstacle3"]
+material_override = SubResource("StandardMaterial3D_pyramid")
+mesh = SubResource("PrismMesh_pyramid")
+
+[node name="Eye" type="MeshInstance3D" parent="Path3/Obstacle3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3/Obstacle3"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Path4" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path4"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path4"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Path5" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path5"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path5"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Obstacle4" type="StaticBody3D" parent="Path5" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -8)
+
+[node name="Pyramid" type="MeshInstance3D" parent="Path5/Obstacle4"]
+material_override = SubResource("StandardMaterial3D_pyramid")
+mesh = SubResource("PrismMesh_pyramid")
+
+[node name="Eye" type="MeshInstance3D" parent="Path5/Obstacle4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path5/Obstacle4"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Path6" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -180)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path6"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path6"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Path7" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -210)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path7"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path7"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="IlluminatiWarrior2" type="StaticBody3D" parent="Path7" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -12)
+
+[node name="Body" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2"]
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_body")
+
+[node name="Eye" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="LeftArm" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_arm")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2/LeftArm"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_warrior_hand")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="RightArm" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_warrior")
+mesh = SubResource("BoxMesh_warrior_arm")
+
+[node name="RightHand" type="MeshInstance3D" parent="Path7/IlluminatiWarrior2/RightArm"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_warrior_hand")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path7/IlluminatiWarrior2"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Obstacle6" type="StaticBody3D" parent="Path7" groups=["obstacles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -20)
+
+[node name="Pyramid" type="MeshInstance3D" parent="Path7/Obstacle6"]
+material_override = SubResource("StandardMaterial3D_pyramid")
+mesh = SubResource("PrismMesh_pyramid")
+
+[node name="Eye" type="MeshInstance3D" parent="Path7/Obstacle6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
+material_override = SubResource("StandardMaterial3D_eye")
+mesh = SubResource("SphereMesh_eye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path7/Obstacle6"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Path8" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -240)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path8"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path8"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="WhiteRabbit" type="Area3D" parent="Path8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 2)
+
+[node name="Body" type="MeshInstance3D" parent="Path8/WhiteRabbit"]
+material_override = SubResource("StandardMaterial3D_rabbit")
+mesh = SubResource("CapsuleMesh_rabbit")
+
+[node name="Head" type="MeshInstance3D" parent="Path8/WhiteRabbit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = SubResource("StandardMaterial3D_rabbit")
+mesh = SubResource("SphereMesh_rabbit_head")
+
+[node name="LeftEar" type="MeshInstance3D" parent="Path8/WhiteRabbit/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_rabbit")
+mesh = SubResource("CapsuleMesh_rabbit_ear")
+
+[node name="RightEar" type="MeshInstance3D" parent="Path8/WhiteRabbit/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_rabbit")
+mesh = SubResource("CapsuleMesh_rabbit_ear")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path8/WhiteRabbit"]
+shape = SubResource("SphereShape3D_rabbit")
+
+[connection signal="body_entered" from="Path8/WhiteRabbit" to="Player" method="_on_rabbit_collected"]
+
+[node name="LeftPath" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -15, 0, -290)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftPath"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftPath"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="RightPath" type="StaticBody3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15, 0, -290)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightPath"]
+mesh = SubResource("BoxMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightPath"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 10, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_opacity = 0.8
+directional_shadow_mode = 2
+
+[node name="Skyscraper1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 20, -50)
+material_override = SubResource("StandardMaterial3D_skyscraper")
+mesh = SubResource("BoxMesh_skyscraper")
+
+[node name="Skyscraper2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 20, -80)
+material_override = SubResource("StandardMaterial3D_skyscraper")
+mesh = SubResource("BoxMesh_skyscraper")
+
+[node name="Skyscraper3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 20, -120)
+material_override = SubResource("StandardMaterial3D_skyscraper")
+mesh = SubResource("BoxMesh_skyscraper")
+
+[node name="Skyscraper4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 20, -160)
+material_override = SubResource("StandardMaterial3D_skyscraper")
+mesh = SubResource("BoxMesh_skyscraper")
+
+[node name="Skyscraper5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 20, -200)
+material_override = SubResource("StandardMaterial3D_skyscraper")
+mesh = SubResource("BoxMesh_skyscraper")
+
+[node name="OmniLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, -40)
+light_color = Color(0, 1, 0.5, 1)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = true
+
+[node name="OmniLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, -100)
+light_color = Color(0, 1, 0.8, 1)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = true
+
+[node name="OmniLight3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -160)
+light_color = Color(0.5, 1, 0, 1)
+light_energy = 2.0
+omni_range = 15.0
+shadow_enabled = true
+
+[node name="CitySkybox" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_skybox")
+skeleton = NodePath("../..")
+
+[node name="MatrixRainFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, -45)
+material_override = SubResource("ShaderMaterial_1")
+mesh = SubResource("QuadMesh_1")
+
+[node name="MatrixRainLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -45, 20, 0)
+material_override = SubResource("ShaderMaterial_1")
+mesh = SubResource("QuadMesh_1")
+
+[node name="MatrixRainRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 45, 20, 0)
+material_override = SubResource("ShaderMaterial_1")
+mesh = SubResource("QuadMesh_1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10)
+text = "Kawaii Matrix Run
+WASD: Move
+Mouse: Look Around
+Space: Jump
+F: Glide"
+
+[node name="MessageSign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -235)
+pixel_size = 0.01
+text = "TRUST YOUR GUT
+FOLLOW THE RABBIT"
+font_size = 64
+outline_size = 8
+outline_modulate = Color(0, 0, 0, 1)
+
+[node name="RedPill" type="Area3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -4, 2, -235)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RedPill"]
+material_override = SubResource("StandardMaterial3D_redpill")
+mesh = SubResource("CapsuleMesh_pill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedPill"]
+shape = SubResource("CapsuleShape3D_pill")
+
+[connection signal="body_entered" from="RedPill" to="Player" method="_on_red_pill_collected"]
+
+[node name="BluePill" type="Area3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 4, 2, -235)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BluePill"]
+material_override = SubResource("StandardMaterial3D_bluepill")
+mesh = SubResource("CapsuleMesh_pill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BluePill"]
+shape = SubResource("CapsuleShape3D_pill")
+
+[connection signal="body_entered" from="BluePill" to="Player" method="_on_blue_pill_collected"]

@@ -1,0 +1,29 @@
+#!/usr/bin/env python
+import os
+import sys
+
+# Get godot-cpp environment
+env = SConscript("godot-cpp/SConstruct")
+
+# Add our source files
+env.Append(CPPPATH=["src/"])
+sources = Glob("src/*.cpp")
+sources += Glob("src/player/*.cpp")
+sources += Glob("src/camera/*.cpp")
+sources += Glob("src/world/*.cpp")
+
+# Determine library name based on platform
+if env["platform"] == "macos":
+    library = env.SharedLibrary(
+        "bin/libkawaiirun.{}.{}.framework/libkawaiirun.{}.{}".format(
+            env["platform"], env["target"], env["platform"], env["target"]
+        ),
+        source=sources,
+    )
+else:
+    library = env.SharedLibrary(
+        "bin/libkawaiirun{}{}".format(env["suffix"], env["SHLIBSUFFIX"]),
+        source=sources,
+    )
+
+Default(library)

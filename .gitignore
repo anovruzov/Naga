@@ -1,0 +1,52 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+*.translation
+export_presets.cfg
+
+# GDExtension build artifacts
+gdextension/bin/
+gdextension/.sconsign.dblite
+gdextension/.cache/
+gdextension/**/*.o
+gdextension/**/*.os
+gdextension/**/*.so
+gdextension/**/*.dylib
+gdextension/**/*.dll
+gdextension/**/*.a
+
+# C# / Mono
+scripts/.mono/
+scripts/**/*.csproj
+scripts/**/*.sln
+.mono/
+*.csproj
+*.sln
+.vs/
+
+# Build artifacts
+*.o
+*.os
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.obj
+*.exe
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
